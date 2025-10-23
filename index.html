@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ParkBot ofrece soluciones de automatización de estacionamientos para reducir tiempos y aumentar la seguridad. Estacionamientos inteligentes, rápidos y seguros.">
+    
+    <title>ParkBot - Automatización de Estacionamientos</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #bde0fe; /* Azul claro de la página 8 */
+            --secondary-color: #007bff; /* Un azul más fuerte para botones */
+            --dark-color: #232D3F;    /* Azul oscuro/gris para texto */
+            --light-color: #ffffff;   /* Blanco */
+            --bg-light-gray: #f8f9fa;
+            --font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.7;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* --- Header y Navegación --- */
+        header {
+            background-color: var(--light-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        header nav ul li {
+            margin-left: 25px;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Sección Hero (Principal con Imagen) --- */
+        #hero {
+            /* ESTA ES LA IMAGEN 1 */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        #hero .subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* --- Sección Servicios (Cards con Imagen) --- */
+        #servicios .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        #servicios .card {
+            background: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden; /* Para que la imagen respete los bordes */
+        }
+
+        #servicios .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        #servicios .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        #servicios .card-content {
+            padding: 25px;
+        }
+        
+        /* Estilo para la tarjeta que usa un icono */
+        #servicios .card-icon {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        #servicios .card-icon .icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        #servicios .card-icon h3 {
+             color: var(--secondary-color);
+        }
+
+        /* --- Sección Nosotros (Misión y Visión) --- */
+        #nosotros {
+            background-color: var(--bg-light-gray);
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        #nosotros .nosotros-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        #nosotros .nosotros-content div {
+            flex: 1;
+        }
+
+        /* --- Sección Clientes (Target) --- */
+        #clientes {
+            text-align: center;
+        }
+
+        #clientes p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        #clientes .client-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        #clientes .client-list li {
+            background-color: var(--bg-light-gray);
+            border: 2px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* --- Sección Contacto (Footer CTA) --- */
+        #contacto {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 1100px;
+        }
+
+        #contacto .container {
+             text-align: center;
+        }
+
+        #contacto h2 {
+            color: var(--light-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        /* --- Responsividad (Móvil) --- */
+        @media (max-width: 992px) {
+            #servicios .cards-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            header nav ul {
+                padding-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            #servicios .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            #nosotros .nosotros-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#hero" class="logo">ParkBot</a>
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#servicios">Propuesta</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#clientes">Clientes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content container">
+                <h1>Bienvenido a ParkBot</h1>
+                <p class="subtitle">Estacionamientos inteligentes, rápidos, seguros y organizados.</p>
+                <p>Automatizamos estacionamientos para reducir el tiempo de búsqueda y brindar comodidad a los usuarios.</p>
+                <a href="#contacto" class="cta-button">Solicitar una Demo</a>
+            </div>
+        </section>
+
+        <section id="servicios" class="container">
+            <h2>Nuestra Propuesta de Valor</h2>
+            <div class="cards-container">
+                
+                <div class="card">
+                    <img src="efficiency-card.jpg" alt="Panel de control de eficiencia de estacionamiento" class="card-image">
+                    <div class="card-content">
+                        <h3>Eficiencia</h3>
+                        <p>Nuestro servicio es veloz y efectivo. Hacemos que encontrar estacionamiento sea algo muy sencillo, ahorrando tiempo valioso a los usuarios.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="security-card.jpg" alt="Cámara de seguridad monitoreando estacionamiento" class="card-image">
+                    <div class="card-content">
+                        <h3>Seguridad 24/7</h3>
+                        <p>Conservamos un espacio seguro con vigilancia durante las 24 hrs, buena iluminación y servicio de emergencias activo.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Innovación</h3>
+                        <p>Trabajamos con la mejor tecnología (IoT, IA) y estamos en constante mejora para estar a la altura de los requerimientos del cliente.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="nosotros" class="bg-light">
+            <div class="container">
+                <h2>Conoce Nuestra Empresa</h2>
+                <div class="nosotros-content">
+                    <div>
+                        <h3>Misión</h3>
+                        <p>Hacer más sencilla y segura la experiencia de estacionar mediante tecnología inteligente que ahorre tiempo, organice mejor los espacios y ofrezca tranquilidad a los usuarios.</p>
+                    </div>
+                    <div>
+                        <h3>Visión</h3>
+                        <p>Convertirnos en la empresa líder en Latinoamérica en automatización de estacionamientos, siendo reconocidos como un referente de eficiencia, seguridad y modernidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clientes" class="container">
+            <h2>Dirigido a</h2>
+            <p>Nuestra solución es ideal para administradores de estacionamientos y propiedades de alto tráfico:</p>
+            <ul class="client-list">
+                <li>Plazas Comerciales</li>
+                <li>Aeropuertos</li>
+                <li>Hospitales</li>
+                <li>Centros de Convenciones</li>
+                <li>Usuarios Finales</li>
+            </ul>
+        </section>
+
+        <section id="contacto">
+            <div class="container">
+                <h2>¿Interesado en ParkBot?</h2>
+                <p>Ofrecemos atención personalizada para empresas y soporte digital 24/7.</p>
+                <p>Contáctanos para agendar una demostración de nuestro sistema.</p>
+                <a href="mailto:contacto@parkbot.com" class="cta-button">contacto@parkbot.com</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ParkBot. Todos los derechos reservados. | Pachuca, Hidalgo.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
